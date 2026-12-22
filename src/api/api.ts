@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://petadoptbackend.onrender.com/api",
+  baseURL: "https://petadoption-five.vercel.app/",
   headers: {
     "Content-Type": "application/json",
   },
