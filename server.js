@@ -20,6 +20,7 @@ const app = express();
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
 // Middleware
+
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
@@ -28,14 +29,16 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      // Allow requests without an Origin header, such as Postman.
+    origin: function (origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
+        callback(null, true);
+      } else {
+        console.log("Blocked by CORS:", origin);
+        callback(new Error("Not allowed by CORS"));
       }
-
-      return callback(new Error("Origin not allowed by CORS"));
     },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
   })
 );
